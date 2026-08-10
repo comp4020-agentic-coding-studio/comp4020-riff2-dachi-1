@@ -3,22 +3,191 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>COMP4020 prototype</title>
+    <title>FFmpeg, plainly explained — an unofficial redesign</title>
+    <meta
+      name="description"
+      content="An unofficial redesign of ffmpeg.org: the same real project, restructured for people who have never heard of it."
+    />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <header>
-      <nav aria-label="Primary">
-        <a href="./">Home</a>
-      </nav>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="./">
+          <span class="brand-mark" aria-hidden="true">▶</span>
+          FFmpeg
+        </a>
+        <nav class="primary-nav" aria-label="Primary">
+          <ul>
+            <li><a href="./" aria-current="page">Home</a></li>
+            <li><a href="./about.html">About</a></li>
+            <li><a href="./community.html">Community</a></li>
+            <li><a href="./legal.html">Legal</a></li>
+            <li><a href="./redesign.html">About this redesign</a></li>
+          </ul>
+        </nav>
+      </div>
     </header>
-    <main>
-      <h1>COMP4020 prototype</h1>
-      <p data-testid="intro">
-        Replace this with your prototype. This week's brief is on the course website;
-        <code>spec/README.md</code> explains how the checks in this repo relate to it.
-      </p>
+
+    <main id="main">
+      <section class="hero">
+        <div class="wrap">
+          <h1>The tool quietly reshaping most video and audio on the internet</h1>
+          <p class="lede">
+            FFmpeg is free, cross-platform software that converts, edits, compresses and streams
+            media. If you have ever watched a video that changed format, size or quality on its
+            way to your screen, there is a good chance FFmpeg — or one of the countless apps built
+            on it — did the work.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#get-ffmpeg">Get FFmpeg</a>
+            <a class="button secondary" href="./about.html">See what it does</a>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="who-heading">
+        <div class="wrap">
+          <h2 id="who-heading">Who it's actually for</h2>
+          <p class="section-intro">
+            FFmpeg serves three quite different audiences at once, which is easy to miss on a
+            project this technical. Pick the one that's you.
+          </p>
+          <div class="card-grid">
+            <div class="card">
+              <span class="tag">Everyday use</span>
+              <h3>You want to convert a file</h3>
+              <p>
+                A single command-line tool, also called <code>ffmpeg</code>, that converts a media
+                file between formats, trims it, resizes it, pulls out the audio, or does dozens of
+                other jobs from a terminal.
+              </p>
+              <p><a href="./about.html#for-users">Read more →</a></p>
+            </div>
+            <div class="card">
+              <span class="tag">Building software</span>
+              <h3>You're writing an app that touches media</h3>
+              <p>
+                Seven libraries — for decoding, encoding, container formats, filters, scaling and
+                resampling — that other applications, browsers and streaming services build on
+                directly.
+              </p>
+              <p><a href="./about.html#for-developers">Read more →</a></p>
+            </div>
+            <div class="card">
+              <span class="tag">Shipping a product</span>
+              <h3>You're distributing something that includes it</h3>
+              <p>
+                FFmpeg is free software under the LGPL (and the GPL for some optional parts), with
+                real conditions attached to redistributing it. Know them before you ship.
+              </p>
+              <p><a href="./legal.html">Read more →</a></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="releases-heading">
+        <div class="wrap">
+          <h2 id="releases-heading">What's new, in plain language</h2>
+          <p class="section-intro">
+            FFmpeg ships real, frequent releases, but the official notes are written for people who
+            already know the codebase. Here are the last two major releases translated for
+            everyone else — the
+            <a href="https://ffmpeg.org/#news">full technical changelog</a>
+            stays on the project's own site, unedited.
+          </p>
+          <div class="release-list">
+            <article class="release">
+              <time datetime="2026-03-16">16 March 2026</time>
+              <h3>FFmpeg 8.1 "Hoare"</h3>
+              <p>
+                A maintenance release. The headline change is under the hood: several video effects
+                that use the graphics card (via Vulkan) no longer need to compile shader code every
+                time they start, so they begin working faster. It also adds support for reading
+                metadata tucked inside photo files (EXIF) and a new way to decode a surround-sound
+                audio format used by some streaming services.
+              </p>
+            </article>
+            <article class="release">
+              <time datetime="2025-08-22">22 August 2025</time>
+              <h3>FFmpeg 8.0 "Huffman"</h3>
+              <p>
+                A major release, and one of the largest in the project's history. It adds support
+                for several new video and audio formats used by cameras and streaming platforms, and
+                introduces a new way of doing video encoding and decoding directly on the graphics
+                card that doesn't depend on any one manufacturer's hardware — a change aimed
+                squarely at video editors and screen-recording software that need speed without
+                giving up quality.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="get-heading" id="get-ffmpeg">
+        <div class="wrap">
+          <h2 id="get-heading">Get FFmpeg</h2>
+          <p class="section-intro">
+            FFmpeg itself only publishes source code — everything else below is a real, current way
+            people actually get a working copy.
+          </p>
+          <div class="card-grid">
+            <div class="card">
+              <h3>Already on your system?</h3>
+              <p>
+                Most Linux distributions package it. On Debian or Ubuntu:
+              </p>
+              <pre><code>sudo apt install ffmpeg</code></pre>
+            </div>
+            <div class="card">
+              <h3>Windows or macOS</h3>
+              <p>
+                FFmpeg only ships source, so both platforms rely on community-maintained builds.
+                The project's own
+                <a href="https://ffmpeg.org/download.html">download page</a>
+                keeps the current, trusted list for each.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Build it yourself</h3>
+              <p>The canonical source, straight from the project's own git server:</p>
+              <pre><code>git clone https://git.ffmpeg.org/ffmpeg.git</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="contact-teaser-heading">
+        <div class="wrap">
+          <h2 id="contact-teaser-heading">No office, no headquarters</h2>
+          <p class="section-intro">
+            FFmpeg is a volunteer project with no company behind it. Its only legal home is a
+            fiscal sponsor, and its only real "location" is wherever its contributors and mailing
+            lists are.
+            <a href="./community.html">See how to actually reach people →</a>
+          </p>
+        </div>
+      </section>
     </main>
-    <script type="module" src="./main.ts"></script>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p class="disclaimer">
+          This is an unofficial, student redesign concept for the real
+          <a href="https://ffmpeg.org">FFmpeg project</a>, built for a course exercise — it is not
+          affiliated with, endorsed by, or hosted by the FFmpeg project. "FFmpeg" is a trademark of
+          Fabrice Bellard. See <a href="./redesign.html">why this redesign exists</a>.
+        </p>
+        <nav aria-label="Footer">
+          <ul>
+            <li><a href="https://ffmpeg.org">Original site</a></li>
+            <li><a href="./legal.html">Licence &amp; legal</a></li>
+            <li><a href="./redesign.html">About this redesign</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
   </body>
 </html>
