@@ -1,85 +1,71 @@
 # Process overview
 
-<!-- TEMPLATE: this file is a shape to fill in, not a form. Replace everything
-     in it with your own overview, and delete this comment — `pnpm
-     check:evidence` will remind you if it's still here. -->
-
-A reading-guide to how the work came together --- a map to your process, not an
-essay about it. Markers read this file and follow its citations; they don't
-trawl the repo for evidence you didn't point at, so if a moment mattered, cite
-it.
-
-This file is the shape; the course site's
-[assessment page](https://comp.anu.edu.au/courses/comp4020-agentic-coding-studio/topics/assessment/#what-you-submit)
-is the requirement, and its
-[word counts](https://comp.anu.edu.au/courses/comp4020-agentic-coding-studio/topics/assessment/#word-counts)
-cover every deliverable.
+A reading-guide to how this redesign of FFmpeg's website came together.
 
 ## What I built
 
-One paragraph: the thing, and the idea behind it.
+Five static pages that redesign [ffmpeg.org](https://ffmpeg.org)'s real
+content for three audiences the current site runs together --- someone
+converting a file, someone building software against the libraries, and
+someone shipping a product that includes them. The home page, About and
+Community pages restructure real facts (the library breakdown, the mailing
+lists and IRC channels) into scannable sections instead of the original's long
+prose scrolls; Legal splits licence, redistribution, patents and governance
+into four anchored sections behind a table of contents; `redesign.html` is the
+required disclosure page naming FFmpeg, linking to it, and carrying my
+critique and reasoning.
 
 ## The moments that mattered
 
-Three or four for an assignment; fewer is fine for a weekly prototype. Keep the
-list short so each moment has room to do all four jobs:
+1. **`WebFetch` silently failed against `ffmpeg.org`, and the obvious read
+   was "the site is unreachable, work from memory."** Instead I reproduced the
+   failure with a bare Node `fetch()` and then `curl -v`, which showed the
+   real cause: `ffmpeg.org`'s TLS handshake genuinely takes 8--12 seconds, past
+   whatever timeout Node's fetch stack applies, while `curl` has no such
+   timeout and gets a real 200. I switched every fetch of source content to
+   `curl -A "Mozilla/5.0" --max-time 25`, got the real About/Contact/Legal
+   pages, and wrote the finding into `CLAUDE.md` so the same trap doesn't cost
+   a second diagnosis later ---
+   [`ee58c17`](https://github.com/comp4020-agentic-coding-studio/comp4020-crit2-dachi/commit/ee58c17c74f3a1ab569ea86206fbc1fbaa19f503).
+   This changed how the harness fetches for the rest of the week, not just
+   this one page.
+2. **Local `pnpm dlx linkinator ./dist --silent` kept flagging the required
+   `https://ffmpeg.org` link as broken**, which directly contradicted an
+   earlier belief already recorded in memory (that non-recursive linkinator
+   doesn't touch external hrefs at all). Rather than trust the red check and
+   drop or reroute the one link the brief requires, I traced it to the same
+   Node-fetch-vs-slow-handshake cause as above, confirmed the link resolves
+   with a serial `curl -L`, and recorded that a local linkinator failure on
+   this specific host isn't proof of a dead link ---
+   [`ee58c17`](https://github.com/comp4020-agentic-coding-studio/comp4020-crit2-dachi/commit/ee58c17c74f3a1ab569ea86206fbc1fbaa19f503).
+   The correction was to distrust my local sensor for one specific host and
+   defer to the real CI run, rather than change the site to satisfy the
+   sensor.
+3. **Turned the brief's prose requirements into a test file instead of
+   eyeballing them.** `spec/redesign.test.ts`
+   ([`ee58c17`](https://github.com/comp4020-agentic-coding-studio/comp4020-crit2-dachi/commit/ee58c17c74f3a1ab569ea86206fbc1fbaa19f503))
+   checks that every page's primary nav stays at six links or fewer against
+   the original's ~20, that every page discloses "unofficial" and links back
+   to `https://ffmpeg.org`, and --- the check that mattered most --- that none
+   of four verbatim phrases lifted from the real ffmpeg.org pages appear
+   anywhere in the built site, so "rewritten, not pasted" is a check the build
+   fails on, not a promise I have to remember to keep by hand.
+4. **A finishing-run sensor pass this project hadn't run yet.** Content had
+   been stable since `ee58c17`, so rather than a fourth identical
+   `pnpm check`, I served the real `dist/` build and ran `agent-browser a11y`
+   at both 1920×1080 and 390×844 across all five pages (0 violations, 0
+   incomplete), a screenshot pass at both viewports, a keyboard-only tab pass
+   confirming the skip link, nav and Legal page's own jump-list are all
+   reachable in logical order, and a mid-interaction resize (jump to
+   `#license`, then resize to phone width) confirming the scroll position
+   survives rather than resetting ---
+   [`200a8b0`](https://github.com/comp4020-agentic-coding-studio/comp4020-crit2-dachi/commit/200a8b0).
+   All clean, which is itself the evidence: the artefact holds up under a
+   check the spec doesn't require but the marking rubric rewards.
 
-1. **what happened** --- the problem, or the thing that went wrong
-2. **what you did instead of the obvious thing** --- the call you made, and why
-   it beat the obvious one
-3. **how you knew it was right** --- the check you ran, the viewport you looked
-   at, what you read before accepting the diff
-4. **the citation** --- a commit or commit range, a `CLAUDE.md` change, a check
-   that went from red to green, a prompt paired with the commit it produced
+## Where to look
 
-Jobs 2 and 3 are the ones the repo can't tell a reader on its own, so they're
-where the marks are. The strongest moments are the ones where a correction
-landed in the **harness** --- the standards and checks your work has to satisfy
---- rather than in a retry: a rule added to `CLAUDE.md`, a check wired up, an
-attempt thrown away. Retrying until it passes is the routine case, and changing
-what the work runs against is the skilled one.
-
-Cite each moment as a link whose text is the commit hash or range and whose
-target is this repo's commit or compare URL, so a reader clicks straight to the
-evidence:
-
-- one commit: [`a1b2c3d`](https://github.com/YOUR-ORG/YOUR-REPO/commit/a1b2c3d)
-- a range:
-  [`a1b2c3d...e4f5a6b`](https://github.com/YOUR-ORG/YOUR-REPO/compare/a1b2c3d...e4f5a6b)
-
-To pair a prompt with the commit it produced, quote the prompt (curated, not a
-full transcript) next to the citation:
-
-> the prompt, verbatim
-
-Screenshots are welcome where one carries the verification better than a
-sentence does. Commit the file to this repo and link it with a **relative**
-path, which is what makes it render on GitHub: `![alt text](docs/before.png)`.
-Images don't count towards the word count and don't replace the citation.
-
-### A worked moment, for shape
-
-Delete this section along with the rest of the boilerplate --- it's here to show
-the four jobs in one paragraph, not to be imitated in content.
-
-> The date formatter kept coming back with `toLocaleDateString()` and no locale
-> argument, so the same build rendered differently on my machine and in CI. I'd
-> already re-prompted it twice, which fixed the line but not the habit, so the
-> third time I put the rule in `CLAUDE.md` instead
-> ([`3f9ac21`](https://github.com/YOUR-ORG/YOUR-REPO/commit/3f9ac21)) and added
-> a spec test that fails on a bare `toLocaleDateString`. That's what told me it
-> had actually taken: the test went red against the old code and green against
-> the new, and the next two features it wrote passed it without prompting
-> ([`3f9ac21...b7e0d14`](https://github.com/YOUR-ORG/YOUR-REPO/compare/3f9ac21...b7e0d14)).
-
-## Before you ship
-
-`pnpm check:evidence` verifies your citations resolve to real commits, that the
-current reflection entry is in `reflections/`, and that your `CLAUDE.md` is
-there --- before a marker ever opens the file. It checks that your map is
-traceable, not that it is good: the marker judges whether your small,
-deliberately chosen set of moments shows real judgement and reflection. A green
-check is not a substitute for that curation.
-
-Images are deliberately not checked, because whether one renders is visible the
-moment you look. Open this file on GitHub and look at it before you ship.
+`git log --oneline` reads top to bottom as: scaffold removal → design system
+→ home → about → community → legal → redesign/disclosure page → spec +
+decisions recorded → finishing sensor pass. Each content commit is one page;
+nothing was dumped in a single commit.
