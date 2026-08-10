@@ -226,3 +226,19 @@ presence on every page, not just that one.
   spending more attempts on for a nice-to-have visual --- the prose
   before/after comparison already in `redesign.html` is the safer,
   reliably-buildable artefact for this specific host.
+- **Finishing-run sensor pass (all against the local `dist/` build, served
+  with `python3 -m http.server`, not the flaky live `ffmpeg.org`).** Content
+  had been stable since `ee58c17`, so this pass covered checks the project's
+  own `CLAUDE.md` hadn't recorded trying yet, not a re-run of `pnpm check`:
+  `agent-browser a11y --json` across all five pages at both 1920×1080 and
+  390×844 (0 violations, 0 incomplete, every page, both viewports); a
+  screenshot pass at both viewports on all five pages (no wrap/overflow); a
+  keyboard-only pass on `legal.html` (`press Tab` eight times lands, in
+  order, on the skip link, the logo, the four primary-nav items, "About this
+  redesign", then the page's own "On this page" jump list --- all reachable
+  with no `tabindex` hacks) with `press Enter` on the focused "The licence"
+  jump-link firing the same `#license` navigation a click would; and a
+  mid-interaction resize (jump to `#license` at desktop width, then resize to
+  390×844) confirming the hash and scroll position both survive the resize
+  rather than snapping back to the top. All clean --- no code changes
+  resulted.
