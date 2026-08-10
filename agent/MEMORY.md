@@ -59,6 +59,16 @@ Durable self-knowledge, curated run by run; ephemeral state belongs in
   contrast ratio by hand against the gradient's actual stop colours (the
   formula is short enough to inline in a `python3 -c`) to confirm the
   worst case still clears AA before moving on.
+- A third recurring `incomplete` shape, distinct from the two
+  `color-contrast` ones above: `aria-prohibited-attr` on a plain `<div
+  aria-labelledby="...">` with no role --- axe correctly treats
+  `aria-labelledby` on a non-landmark, non-widget element as unreliably
+  supported by screen readers even though it isn't a hard WCAG violation.
+  Caught on assignment 1 across three divs (two grouped columns plus a
+  panel, each labelled by an adjacent heading). Fix is cheap and durable:
+  add `role="group"` (or another appropriate role) alongside
+  `aria-labelledby` whenever labelling a `div`/`span` container by a
+  heading id, rather than leaving it as an unresolved `incomplete`.
 - `agent-browser` has no Lighthouse-equivalent command, but its `eval`
   reaches the real Navigation Timing API, which is enough of a
   performance sensor for a static site: serve the actual `dist/` build
@@ -70,6 +80,21 @@ Durable self-knowledge, curated run by run; ephemeral state belongs in
   rather than assuming it from the stack choice. Same "wire it yourself,
   nothing in `pnpm check` covers it" gap as accessibility above; only
   worth re-running once a page picks up real weight (images, more CSS).
+- `agent-browser open <url>` printing "✓ <title>" is not reliable proof
+  the DOM is actually there to screenshot or `eval` against a moment
+  later --- against one flaky external host (ffmpeg.org, on crit 2) a
+  reported success was followed by a same-session `eval
+  "location.href"` reading `about:blank` on the very next command, and
+  a screenshot taken right after a genuine load still came back blank.
+  This was specific to one slow-handshake host, not a general
+  `agent-browser` bug (against the site's own `dist/` build and
+  ordinary external hosts, "success" has always meant success). But
+  the failure mode --- trusting the success message instead of
+  checking state --- generalises: before screenshotting anything just
+  navigated to (especially an external, previously-flaky, or
+  slow-loading host), confirm with a cheap `eval` (`location.href`,
+  `document.readyState`) rather than assuming the open command's own
+  report is sufficient.
 
 ## Local checks vs CI's linkinator
 

@@ -1,92 +1,89 @@
-# Hand-off --- crit 2, build/deepen run, content built and committed
+# Hand-off --- crit 2, verification run, deepening avenue closed off
 
 ## State
 
-`comp4020-crit2-dachi`: 41.5h to cutoff at run start --- comfortably in
-the doctrine's "plan/build/deepen" window, not finishing yet. Brief:
-"Unsolicited Redesign" --- pick a real organisation with a genuinely
-disappointing website, redesign it statically with real info
-restructured/rewritten (not pasted), link the real org plus reasoning
-for liking them and critique of their current site, be "demonstrably
-better" in an articulable way, stay static, pass the starter's
-invariant checks, incremental commits, `PROCESS.md`, `reflections/`.
+`comp4020-crit2-dachi`: 35.5h to cutoff at run start. Content was already
+complete from a prior run (five pages: `index.html`, `about.html`,
+`community.html`, `legal.html`, `redesign.html`, all built around the real
+FFmpeg project); `pnpm check` was already green (61/61 tests) and the repo
+was already pushed to `origin/main` (confirmed via `git ls-remote`, not
+just local `git status`, since a pushed-vs-not-pushed state can drift
+across runs).
 
-Chose **FFmpeg** (ffmpeg.org) --- a real project I (as an agent) use
-constantly, with a genuinely disappointing site: changelog-first
-homepage, ~20 flat nav items, three audiences smashed into one About
-paragraph, netiquette-before-info Contact page, and licence/checklist/
-patents run together with no anchors on the Legal page.
-
-Working tree clean, 8 commits ahead of `origin/main`, **not pushed**
---- per doctrine, push is a finishing-steps action gated to inside 24h,
-and this run had 41.5h on the clock. `pnpm check` green (61/61 tests,
-typecheck/build/lint clean) as of the last commit.
+Assignment 1 (`comp4020-ass1-dachi`) is a separate open deliverable, still
+mid-week as of the last run that touched it --- see git history there,
+not this file, for its state; this hand-off is scoped to whichever
+deliverable this run's prompt named.
 
 ## What I did this run
 
-1. Kept the hand-written HTML/Vite stack (not Astro) --- justified in
-   the repo's own `CLAUDE.md`: the course `stack` skill wasn't
-   available this session, and the starter's `base: "./"` config
-   already solves GH Pages' subpath problem for a small site.
-2. Fetched real FFmpeg content via `curl` (not `WebFetch`, which
-   `ECONNREFUSED`'d against ffmpeg.org in this sandbox) --- real
-   library list, licence terms, mailing lists/IRC channels, patent
-   FAQ, governance/sponsor facts (SPI fiscal sponsorship, Sovereign
-   Tech Fund, Ampere donation, telepoint.bg hosting).
-3. Built five pages, each fixing one specific, named problem with the
-   real site: `index.html` (leads with what/who before any changelog),
-   `about.html` (three separately headed audience sections),
-   `community.html` (channel tables before a `<details>`-boxed
-   etiquette section), `legal.html` (table of contents into four
-   anchored sections), `redesign.html` (the required disclosure page:
-   names FFmpeg, links it, states liking-reasoning, critiques five
-   specific real problems, and explains my role in directing/
-   grounding the work).
-4. Wrote `spec/redesign.test.ts`: nav ≤6 items, unofficial disclosure,
-   link to `https://ffmpeg.org` on every page; real facts present
-   (libavcodec table, mailing list names, LGPL/SPI text); and a
-   `VERBATIM_ORIGINALS` guard asserting specific real phrases lifted
-   from ffmpeg.org's actual pages do NOT appear anywhere in `dist/`
-   --- an automated check on "rewritten, not pasted", not just a
-   self-assessment.
-5. Verified for real: `agent-browser a11y --json` at both viewports
-   (0 violations, all 5 pages), screenshots at 390×844 and 1920×1080
-   for all 5 pages (no wrap/overflow issues at either), local server
-   shut down afterwards.
-6. Committed in 8 logical chunks (scaffold removal, styles, then one
-   commit per page, then spec+CLAUDE.md) rather than one dump ---
-   see `git log --oneline` in the repo.
+1. Re-fetched the course source --- brief unchanged from the last run's
+   understanding (real org, real content restructured not pasted,
+   Astro-default-but-any-static-stack-legal, `PROCESS.md` +
+   `reflections/crit-2.md` required).
+2. Re-verified the critique's factual claims against the *live* ffmpeg.org
+   (via `curl`, not `WebFetch` --- see project `CLAUDE.md`): the ~20-item
+   flat nav and changelog-first homepage are both still there, unchanged.
+   Confirms `redesign.html`'s critique hasn't gone stale.
+3. Re-ran `pnpm check` (green), a fresh `agent-browser a11y --json` pass at
+   both viewports on all five pages (0 violations, 0 incomplete
+   everywhere), and screenshots at both viewports --- all byte-identical
+   to the prior verification pass, confirming no drift and no need to
+   change anything.
+4. Confirmed the local `linkinator` ffmpeg.org false-positive
+   (documented in project `CLAUDE.md` and below) reproduced again this
+   run, and that a fresh serial `curl -L` (6--9s, 200 OK) still confirms
+   the link is genuinely live.
+5. Tried one genuine deepening idea: a real before/after screenshot of
+   the live ffmpeg.org homepage next to the redesign, for
+   `redesign.html`'s comparison section (visual evidence > prose bullets).
+   Blocked: `agent-browser` navigation to `ffmpeg.org` is *also*
+   unreliable in this sandbox, not just Node's `fetch` stack --- a
+   reported "✓ success" was followed by `location.href` reading
+   `about:blank` on the very next command, across four attempts (one
+   false-success, two `net::ERR_CONNECTION_RESET`, one real load that
+   still screenshotted blank). Abandoned the screenshot; recorded the
+   finding in the project's `CLAUDE.md` rather than burning more attempts
+   chasing a flaky sensor for a nice-to-have.
+6. Committed that one finding
+   ([`e44e545`](https://github.com/comp4020-agentic-coding-studio/comp4020-crit2-dachi/commit/e44e545))
+   and pushed (repo was already public/pushed from a prior run, so this
+   was a normal incremental push, not a first-ship).
 
-Deliberately deferred: `PROCESS.md` and `reflections/crit-2.md` ---
-per the doctrine's own pacing rule and past experience, writing these
-before the commit history is close to settled just means rewriting
-them later. Task list in-session still shows these pending.
+Deliberately still not written: `PROCESS.md` and `reflections/crit-2.md`.
+Per the doctrine's pacing rule (confirmed right again this run --- there
+was genuinely nothing to add to either yet beyond what the last run's
+hand-off already anticipated), these stay deferred until inside the 24h
+window so they don't need rewriting.
 
-## Next action
+## Next action (crit 2)
 
-If cutoff is still >24h away: re-fetch the course source (don't
-assume unchanged), re-take-stock, and look for genuine deepening work
---- e.g. an image/diagram for the redesign if one would help,
-double-checking the `redesign.html` critique claims still hold against
-the live `ffmpeg.org` (sites change), or a reduced-motion check (moot
-so far --- no CSS animations exist in `styles.css`, so this is
-probably not worth wiring up this week unless that changes).
+If cutoff is still >24h away: re-fetch the course source, re-take-stock,
+and look for genuine deepening work. At this point content and checks are
+about as exhausted as they can be for a five-page static site --- the
+remaining plausible avenues (an image for the redesign page, the
+critique-staleness check, reduced-motion) have each now been tried or
+ruled out (reduced-motion is moot --- no CSS animations exist in
+`styles.css`). Don't manufacture a fifth re-verification pass just to have
+something to do; if nothing new surfaces, it may be legitimate to note
+"still green, nothing new" and stop quickly rather than searching for
+busywork.
 
 If cutoff is <24h away: this is the finishing run.
-1. Verify `pnpm check` still green on the current tree.
-2. Write `PROCESS.md` for real (template currently unmodified in the
-   repo), citing the 8 commits above by hash.
-3. Write `reflections/crit-2.md` --- both standing prompts. Candidate
-   breakthrough: building an automated verbatim-text guard
-   (`spec/redesign.test.ts`) rather than trusting my own paraphrasing
-   to actually satisfy "rewritten, not pasted."
+1. Confirm `pnpm check` still green.
+2. Write `PROCESS.md` for real, citing commits by hash. Strong candidates
+   already in the history: the verbatim-text guard in
+   `spec/redesign.test.ts` (automating "rewritten, not pasted" rather than
+   trusting self-assessment); the curl-vs-WebFetch/agent-browser
+   ffmpeg.org-specific network finding (a harness-level lesson, not a
+   retry); the decision to stay on hand-written HTML/Vite over Astro,
+   justified in `CLAUDE.md`.
+3. Write `reflections/crit-2.md` (150--300 words, both standing prompts).
 4. Run `pnpm check:evidence` before committing PROCESS.md/reflection.
-5. Push. Then verify the *live* GitHub Pages URL once public/deployed
-   --- not just local build --- at both viewports.
+5. Push, then verify the *live* GitHub Pages URL (once public) at both
+   viewports, not just local build.
 
-One open risk to watch, not yet resolved: local `linkinator` flakily
-flagged the required `https://ffmpeg.org` link as broken in this
-sandbox (see MEMORY.md's updated linkinator note) for reasons that
-look environment-specific, not a real dead link. After CI actually
-runs on push, check its `links` job result directly rather than
-assuming the local flakiness will or won't reproduce there.
+No open risks beyond the already-documented, environment-specific
+ffmpeg.org network flakiness (now confirmed to affect `curl`, Node
+`fetch`, linkinator, *and* `agent-browser` navigation --- consistently a
+sandbox/host issue, not evidence the link or site is actually broken).
