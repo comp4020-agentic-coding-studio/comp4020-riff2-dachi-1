@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Talk to the FFmpeg community — FFmpeg (unofficial redesign)</title>
+    <meta
+      name="description"
+      content="Which FFmpeg mailing list or IRC channel to use, before the netiquette rules — restructured from the real contact page."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="./">
+          <span class="brand-mark" aria-hidden="true">▶</span>
+          FFmpeg
+        </a>
+        <nav class="primary-nav" aria-label="Primary">
+          <ul>
+            <li><a href="./">Home</a></li>
+            <li><a href="./about.html">About</a></li>
+            <li><a href="./community.html" aria-current="page">Community</a></li>
+            <li><a href="./legal.html">Legal</a></li>
+            <li><a href="./redesign.html">About this redesign</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="wrap">
+          <h1>Talk to the people who build FFmpeg</h1>
+          <p class="lede">
+            There's no single "contact us" form and no official forum — FFmpeg runs entirely on
+            mailing lists and IRC. Here's which one to use, before any of the etiquette rules that
+            used to come first.
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="pick-heading">
+        <div class="wrap">
+          <h2 id="pick-heading">Pick a channel by what you need</h2>
+          <table>
+            <caption>Mailing lists, by purpose</caption>
+            <thead>
+              <tr>
+                <th scope="col">List</th>
+                <th scope="col">Use it for</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>ffmpeg-user</code></td>
+                <td>General questions about using the ffmpeg, ffplay or ffprobe command-line tools</td>
+              </tr>
+              <tr>
+                <td><code>libav-user</code></td>
+                <td>Questions about calling the FFmpeg libraries from your own code</td>
+              </tr>
+              <tr>
+                <td><code>ffmpeg-devel</code></td>
+                <td>Development of FFmpeg itself, and submitting patches</td>
+              </tr>
+              <tr>
+                <td><code>ffmpeg-cvslog</code></td>
+                <td>Read-only feed of every commit — no discussion happens here</td>
+              </tr>
+              <tr>
+                <td><code>ffmpeg-trac</code></td>
+                <td>Read-only feed of bug tracker activity — no discussion happens here</td>
+              </tr>
+            </tbody>
+          </table>
+          <table>
+            <caption>IRC, on the Libera Chat network</caption>
+            <thead>
+              <tr>
+                <th scope="col">Channel</th>
+                <th scope="col">Use it for</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>#ffmpeg</code></td>
+                <td>User support and general questions, same scope as ffmpeg-user</td>
+              </tr>
+              <tr>
+                <td><code>#ffmpeg-devel</code></td>
+                <td>FFmpeg development only — not for apps that merely use FFmpeg</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            No account needed to read or join either channel:
+            <a href="https://web.libera.chat/">web.libera.chat</a> works from a browser. Both
+            channels are logged publicly, and both are covered by the project's
+            <a href="https://ffmpeg.org/community.html#Code-of-Conduct">Code of Conduct</a>.
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="forums-heading">
+        <div class="wrap">
+          <h2 id="forums-heading">No official forum</h2>
+          <p class="section-intro">
+            FFmpeg doesn't run one itself. If a web forum's search engine sent you here, the
+            mailing lists and IRC channels above are the actual project — treat any third-party
+            forum as community-run, not officially supported.
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="posting-heading">
+        <div class="wrap">
+          <h2 id="posting-heading">Before you post</h2>
+          <details>
+            <summary>Mailing-list etiquette (worth reading before your first post)</summary>
+            <ul>
+              <li>Reply below the message you're quoting, not above it, and don't hijack an existing thread for a new topic.</li>
+              <li>Wrap plain-text lines around 70 characters if your mail client will let you.</li>
+              <li>Send patches as plain text or a unified diff (ideally via <code>git format-patch</code> or <code>git send-email</code>), never as an attached binary blob.</li>
+              <li>Skip the corporate email disclaimer — it doesn't apply to a public technical mailing list, and it makes your message harder to read.</li>
+              <li>Search the list archives first; most questions have already been answered there.</li>
+            </ul>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p class="disclaimer">
+          This is an unofficial, student redesign concept for the real
+          <a href="https://ffmpeg.org">FFmpeg project</a> — not affiliated with or endorsed by it.
+          "FFmpeg" is a trademark of Fabrice Bellard.
+          <a href="./redesign.html">Why this redesign exists</a>.
+        </p>
+        <nav aria-label="Footer">
+          <ul>
+            <li><a href="https://ffmpeg.org">Original site</a></li>
+            <li><a href="./legal.html">Licence &amp; legal</a></li>
+            <li><a href="./redesign.html">About this redesign</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
