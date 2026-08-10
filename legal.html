@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Licence, legal &amp; governance — FFmpeg (unofficial redesign)</title>
+    <meta
+      name="description"
+      content="FFmpeg's licence, redistribution checklist, patent position and fiscal sponsor, split into sections you can jump to."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="./">
+          <span class="brand-mark" aria-hidden="true">▶</span>
+          FFmpeg
+        </a>
+        <nav class="primary-nav" aria-label="Primary">
+          <ul>
+            <li><a href="./">Home</a></li>
+            <li><a href="./about.html">About</a></li>
+            <li><a href="./community.html">Community</a></li>
+            <li><a href="./legal.html" aria-current="page">Legal</a></li>
+            <li><a href="./redesign.html">About this redesign</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="wrap">
+          <h1>Licence, legal &amp; governance</h1>
+          <p class="lede">
+            The original page runs the licence text, a redistribution checklist and a patent FAQ
+            together as one long scroll. They're for three different readers, so here they're three
+            sections — jump to the one that's actually yours.
+          </p>
+          <nav class="toc" aria-label="On this page">
+            <p>On this page</p>
+            <ol>
+              <li><a href="#license">The licence</a></li>
+              <li><a href="#compliance">Redistributing FFmpeg</a></li>
+              <li><a href="#patents">Patents: what FFmpeg can't tell you</a></li>
+              <li><a href="#governance">Trademark, funding &amp; governance</a></li>
+            </ol>
+          </nav>
+        </div>
+      </section>
+
+      <section aria-labelledby="license-heading" id="license">
+        <div class="wrap">
+          <h2 id="license-heading">The licence</h2>
+          <p>
+            FFmpeg is free software under the GNU Lesser General Public Licence version 2.1 or
+            later (LGPL). Some optional components — generally the ones that trade legal simplicity
+            for extra performance or format support — are covered by the stricter GNU General
+            Public Licence version 2 or later (GPL) instead. Build FFmpeg with any of those enabled
+            and the GPL governs the whole binary, not just that piece.
+          </p>
+          <p>
+            There is no proprietary or commercial licence available, at any price — the LGPL/GPL
+            terms are the only ones on offer, for everyone.
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="compliance-heading" id="compliance">
+        <div class="wrap">
+          <h2 id="compliance-heading">Redistributing FFmpeg</h2>
+          <p class="section-intro">
+            If your product links against the FFmpeg libraries and you ship it to anyone else, the
+            LGPL comes with real conditions. This is a working summary, not the licence text itself
+            — read the actual licence before you rely on it.
+          </p>
+          <div class="card-grid">
+            <div class="card">
+              <h3>Keep it LGPL</h3>
+              <p>
+                Build without the <code>--enable-gpl</code> or <code>--enable-nonfree</code>
+                configure flags, and link to the FFmpeg libraries dynamically rather than statically
+                — that's what keeps your own code out from under the GPL.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Publish the source you actually shipped</h3>
+              <p>
+                Distribute FFmpeg's source alongside your binaries, on the same server, matching
+                exactly what you compiled — including a note of your exact build configuration and
+                a diff of any changes you made.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Credit it properly</h3>
+              <p>
+                Say your software uses FFmpeg under the LGPL 2.1, in both your "about" screen and
+                your end-user licence agreement — and don't claim ownership over FFmpeg's code or
+                forbid reverse-engineering of it in that agreement.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Don't disguise it</h3>
+              <p>
+                Keep FFmpeg's library file names recognisable (a prefix or suffix is fine; an
+                unrelated renamed copy is not), spell "FFmpeg" correctly, and apply all of the above
+                to every GPL or LGPL library you compiled in alongside it, not just FFmpeg itself.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="patents-heading" id="patents">
+        <div class="wrap">
+          <h2 id="patents-heading">Patents: what FFmpeg can't tell you</h2>
+          <p class="section-intro">
+            This is deliberately the most hedged section on the site, because the honest answer is
+            genuinely uncertain.
+          </p>
+          <p>
+            Several of the media standards FFmpeg implements — H.264 and MPEG-4 among them — carry
+            explicit warnings from the standards bodies that some part of a conforming
+            implementation may be covered by a patent somewhere. FFmpeg's maintainers aren't
+            lawyers, haven't gone looking for the relevant patents, and couldn't give a reliable yes
+            or no even if they had — patent law differs by country, and some jurisdictions don't
+            recognise software patents at all.
+          </p>
+          <p>
+            In practice: a private individual using FFmpeg for their own purposes has little to
+            worry about. A company shipping FFmpeg inside a commercial product has more homework to
+            do — organisations holding patents on codecs like the ones behind MPEG have, in the
+            past, pursued licensing fees from companies that monetised them.
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="governance-heading" id="governance">
+        <div class="wrap">
+          <h2 id="governance-heading">Trademark, funding &amp; governance</h2>
+          <p>
+            "FFmpeg" is a trademark of <strong>Fabrice Bellard</strong>, who started the project.
+            FFmpeg has no company and no office: it's fiscally hosted by
+            <strong>Software in the Public Interest (SPI)</strong>, a 501(c)(3) non-profit
+            registered in New York that handles donations on behalf of several free-software
+            projects, FFmpeg among them. Recent direct sponsorship has come from Germany's
+            <strong>Sovereign Tech Fund</strong>, and from hardware donations such as a server
+            contributed by Ampere. The project's own site is hosted by
+            <strong>telepoint.bg</strong>.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p class="disclaimer">
+          This is an unofficial, student redesign concept for the real
+          <a href="https://ffmpeg.org">FFmpeg project</a> — not affiliated with or endorsed by it.
+          "FFmpeg" is a trademark of Fabrice Bellard.
+          <a href="./redesign.html">Why this redesign exists</a>.
+        </p>
+        <nav aria-label="Footer">
+          <ul>
+            <li><a href="https://ffmpeg.org">Original site</a></li>
+            <li><a href="./legal.html">Licence &amp; legal</a></li>
+            <li><a href="./redesign.html">About this redesign</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
