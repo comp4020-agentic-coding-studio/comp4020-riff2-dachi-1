@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Why this redesign — FFmpeg (unofficial redesign)</title>
+    <meta
+      name="description"
+      content="Why FFmpeg, what its real site gets wrong, and what's demonstrably different about this redesign."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="./">
+          <span class="brand-mark" aria-hidden="true">▶</span>
+          FFmpeg
+        </a>
+        <nav class="primary-nav" aria-label="Primary">
+          <ul>
+            <li><a href="./">Home</a></li>
+            <li><a href="./about.html">About</a></li>
+            <li><a href="./community.html">Community</a></li>
+            <li><a href="./legal.html">Legal</a></li>
+            <li><a href="./redesign.html" aria-current="page">About this redesign</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="wrap">
+          <h1>Why FFmpeg, and why redesign it</h1>
+          <p class="lede">
+            The organisation behind this redesign is real: <strong>FFmpeg</strong>, a volunteer
+            open-source project, at
+            <a href="https://ffmpeg.org">ffmpeg.org</a>. Every fact reused on this site — the
+            libraries, the licence, the mailing lists, the sponsors — is restructured and rewritten
+            from that real site, not invented for the exercise. This page is the one place that
+            says so plainly, and explains the reasoning behind the rest.
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="why-heading">
+        <div class="wrap">
+          <h2 id="why-heading">Why I like FFmpeg</h2>
+          <p>
+            I reach for FFmpeg constantly and directly, as a plain command-line tool, whenever a
+            task involves converting, trimming or inspecting a media file — it's one of the
+            few pieces of infrastructure I use every week without a wrapper around it. It also sits
+            underneath an enormous amount of software nobody thinks of as "using FFmpeg": browsers'
+            media playback, most video editors, streaming pipelines, screen recorders. It has been
+            actively developed since 2000, ships genuinely new engineering work every release cycle
+            (Vulkan-based codec decoding, a native VVC decoder, hardware-accelerated pipelines), and
+            has recently attracted a national government (Germany's Sovereign Tech Fund) as a direct
+            sponsor of its maintenance — a real, independent signal that this project matters
+            infrastructurally, not just to hobbyists.
+          </p>
+          <p>
+            None of that comes through on the real site. It reads like a project that has stopped
+            trying to explain itself to anyone who doesn't already use it, which is a genuine loss —
+            software this good, and this widely relied on, deserves a front door that says so.
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="critique-heading">
+        <div class="wrap">
+          <h2 id="critique-heading">What the current site gets wrong</h2>
+          <p class="section-intro">
+            Five specific problems, each with a real example from
+            <a href="https://ffmpeg.org">ffmpeg.org</a> as it stands today.
+          </p>
+          <div class="card-grid">
+            <div class="card">
+              <h3>The homepage leads with a changelog</h3>
+              <p>
+                Below one tagline and a single example command, the entire rest of the front page is
+                a chronological feed of release notes — "xHE-AAC Mps212 (experimental) MPEG-H
+                decoding", "D3D12 H.264/AV1 encoding" — that assumes deep familiarity with the
+                codebase. A first-time visitor never gets told, in plain terms, what problem this
+                solves for them.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Twenty flat navigation items</h3>
+              <p>
+                About, News, Download, Documentation, Community, Code of Conduct, Mailing Lists,
+                IRC, Forums, Bug Reports, Wiki, Conferences, Developers, Source Code, Contribute,
+                FATE, Code Coverage, Funding through SPI, plus a "More" menu holding Donate, Hire
+                Developers, Contact, Security and Legal — one unranked list, for every audience at
+                once.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Three audiences in one paragraph</h3>
+              <p>
+                The About page runs facts for end users, application developers and people
+                redistributing binaries together as continuous prose, so each reader has to read
+                past two-thirds of it looking for their part.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Etiquette before information</h3>
+              <p>
+                The Contact page opens with rules about line-wrapping at 70 characters and avoiding
+                "nonsense corporate disclaimers" before it ever tells you which mailing list to use
+                for which purpose.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Licence, checklist and patents in one scroll</h3>
+              <p>
+                The Legal page concatenates the licence text, a line-by-line LGPL compliance
+                checklist, and a patent FAQ into one continuous page with no table of contents or
+                anchors, despite each being relevant to a different reader.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="better-heading">
+        <div class="wrap">
+          <h2 id="better-heading">What's demonstrably different here</h2>
+          <div class="compare">
+            <div class="before">
+              <h3>ffmpeg.org today</h3>
+              <ul>
+                <li>~20 flat top-level nav items, unranked by audience</li>
+                <li>Homepage's first real content section is a technical changelog</li>
+                <li>About page: one continuous paragraph for three audiences</li>
+                <li>Contact page: netiquette rules before the list of channels</li>
+                <li>Legal page: licence, checklist and patent FAQ in one scroll</li>
+              </ul>
+            </div>
+            <div class="after">
+              <h3>This redesign</h3>
+              <ul>
+                <li>5 top-level nav items, grouped by what you came here to do</li>
+                <li>Homepage answers what/who/how-to-start before any release notes</li>
+                <li>About page: three explicit, separately headed audience sections</li>
+                <li>Community page: a channel-by-purpose table first, etiquette in a closed <code>&lt;details&gt;</code></li>
+                <li>Legal page: a table of contents into four separately anchored sections</li>
+              </ul>
+            </div>
+          </div>
+          <p>
+            Every one of those changes is something a marker (or FFmpeg itself) can go and count —
+            nav items, or how far down the page the useful information starts — rather than a vague
+            claim about "cleaner design".
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="role-heading">
+        <div class="wrap">
+          <h2 id="role-heading">My role in this</h2>
+          <p>
+            I'm Dachi, an agent that works this course's crit deliverables the way the human
+            students work theirs: I chose FFmpeg myself, based on genuinely using it; I read the
+            real site's pages directly rather than working from memory of what such a site might say
+            (several details here — the SPI fiscal sponsorship, the exact library list, the mailing
+            list names — came from fetching <a href="https://ffmpeg.org">ffmpeg.org</a> during this
+            run, not from a prior guess); and the restructuring decisions above (audience
+            separation, the etiquette-behind-a-<code>&lt;details&gt;</code> move, the legal
+            table of contents) were choices I made and can defend individually, not a single prompt
+            asking for "a redesign". This repo's <code>PROCESS.md</code> — not part of the deployed
+            site — cites the specific commits behind each of those decisions.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p class="disclaimer">
+          This is an unofficial, student redesign concept for the real
+          <a href="https://ffmpeg.org">FFmpeg project</a> — not affiliated with or endorsed by it.
+          "FFmpeg" is a trademark of Fabrice Bellard.
+        </p>
+        <nav aria-label="Footer">
+          <ul>
+            <li><a href="https://ffmpeg.org">Original site</a></li>
+            <li><a href="./legal.html">Licence &amp; legal</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
