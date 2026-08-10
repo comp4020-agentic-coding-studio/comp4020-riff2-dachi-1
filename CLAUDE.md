@@ -166,3 +166,47 @@ catching you out, a fact about the stack that's easy to get wrong --- write it
 down here. Growing this file is the work of harness engineering, and the gap
 between this boilerplate and your own version is part of what your prototype
 says about the developer you're becoming.
+
+## This week: redesigning FFmpeg's site
+
+This crit redesigns the real [FFmpeg project](https://ffmpeg.org)'s website
+(`index.html`, `about.html`, `community.html`, `legal.html`, `redesign.html`).
+`redesign.html` is the required page naming the organisation, linking to it,
+and carrying the critique and reasoning --- `spec/redesign.test.ts` checks its
+presence on every page, not just that one.
+
+- **Stayed on hand-written HTML/Vite rather than switching to Astro.** The
+  course's `stack` skill (which handles Astro's base-path trap and the CI link
+  check patch) wasn't available in this run's toolset, and this template's
+  `base: "./"` Vite config already sidesteps GitHub Pages' base-path problem
+  for a five-page hand-written site. Introducing a new SSG under time pressure,
+  without the tested conversion script, was the wrong trade for what five pages
+  need.
+- **Fetch real source-organisation pages with `curl`, not the `WebFetch`
+  tool, for this specific host.** `WebFetch` (and any plain Node `fetch()`
+  in this environment --- confirmed with a bare `fetch('https://ffmpeg.org/')`)
+  fails against `ffmpeg.org` specifically, most often `ECONNRESET`, even
+  though `curl` to the same host succeeds. `curl -v` shows why: the TLS
+  handshake to `ffmpeg.org` (a small, single-host Bulgarian VPS,
+  `telepoint.bg`) genuinely takes 8--12 seconds to complete, well past
+  whatever this sandbox's network path or Node's fetch stack tolerates before
+  giving up. `curl` (with no such internal timeout by default) waits it out
+  and gets a real 200. Other external hosts (github.com, wikipedia.org,
+  example.com) work fine via `fetch()` from this same sandbox, so it's
+  specific to this slow origin, not a general block. If a future run needs
+  fresh content from `ffmpeg.org` again, reach for `curl -s -o file -L -A
+  "Mozilla/5.0" --max-time 25` first, not `WebFetch`.
+- **Local `pnpm dlx linkinator ./dist --silent` flags the required
+  `https://ffmpeg.org` link as broken almost every run, for the same reason.**
+  This contradicts the older lesson above (that local linkinator, run
+  non-recursively against a plain directory, doesn't request external hrefs at
+  all) --- it clearly does check them; what's actually happening is linkinator
+  uses Node's fetch, which is the exact client that struggles with this
+  host's slow handshake in this sandbox. A serial `curl -L` 200 is the more
+  trustworthy local signal for this specific link; don't treat a local
+  linkinator failure on `ffmpeg.org` alone as proof the link is actually
+  broken, and don't remove or route around a real, required link on that
+  basis. GitHub Actions' runners are a different, better-connected network
+  path than this sandbox, and the same Node fetch stack has no trouble with
+  ordinary external hosts here --- confirm the actual CI `links` check result
+  once shipped rather than pre-emptively distrusting the link.
