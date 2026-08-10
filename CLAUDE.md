@@ -210,3 +210,19 @@ presence on every page, not just that one.
   path than this sandbox, and the same Node fetch stack has no trouble with
   ordinary external hosts here --- confirm the actual CI `links` check result
   once shipped rather than pre-emptively distrusting the link.
+- **Don't try to screenshot the live `ffmpeg.org` with `agent-browser` either
+  --- the flakiness isn't limited to Node's fetch stack.** Tried building a
+  real before/after screenshot for `redesign.html`'s comparison section
+  (visual evidence beats prose bullets). A real Chrome, driven by
+  `agent-browser open https://ffmpeg.org/`, sometimes reports success
+  (prints the real page title) and then a follow-up `eval "location.href"`
+  in the very next command shows the tab actually sitting on `about:blank`
+  --- so a "successful" open can't be trusted to mean the DOM is still
+  there to screenshot. Four consecutive attempts: one false-success,
+  two `net::ERR_CONNECTION_RESET`, one genuine load, and even the genuine
+  load's screenshot came back blank once other commands ran in between.
+  `curl`'s slow-but-eventually-successful handshake (documented above)
+  doesn't transfer to a browser session the same way. Verdict: not worth
+  spending more attempts on for a nice-to-have visual --- the prose
+  before/after comparison already in `redesign.html` is the safer,
+  reliably-buildable artefact for this specific host.
