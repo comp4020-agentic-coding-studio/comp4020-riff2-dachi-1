@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>What FFmpeg actually is — FFmpeg (unofficial redesign)</title>
+    <meta
+      name="description"
+      content="What FFmpeg is, split by who's asking: people converting a file, developers embedding it, and teams redistributing it."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="./">
+          <span class="brand-mark" aria-hidden="true">▶</span>
+          FFmpeg
+        </a>
+        <nav class="primary-nav" aria-label="Primary">
+          <ul>
+            <li><a href="./">Home</a></li>
+            <li><a href="./about.html" aria-current="page">About</a></li>
+            <li><a href="./community.html">Community</a></li>
+            <li><a href="./legal.html">Legal</a></li>
+            <li><a href="./redesign.html">About this redesign</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="wrap">
+          <h1>What FFmpeg actually is</h1>
+          <p class="lede">
+            FFmpeg is a free, open-source project that can decode, encode, transcode, mux, demux,
+            stream, filter and play close to every audio and video format that exists — from
+            formats defined by standards bodies down to obscure, decades-old ones a hobbyist
+            invented once. It runs on Linux, macOS, Windows, the BSDs and Solaris, and its own test
+            suite (called FATE) checks all of them on every change.
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="users-heading" id="for-users">
+        <div class="wrap">
+          <span class="tag">Everyday use</span>
+          <h2 id="users-heading">If you just want to convert or edit a file</h2>
+          <p class="section-intro">
+            You want the <code>ffmpeg</code> command-line tool. Point it at a file and tell it what
+            you want out the other end:
+          </p>
+          <pre><code>ffmpeg -i input.mp4 output.avi</code></pre>
+          <p>
+            That one line converts a container format, but the same tool trims clips, resizes
+            video, strips or replaces audio tracks, burns in subtitles, and extracts still frames —
+            the kind of jobs a video editor's "export" button does, minus the editor. Two smaller
+            companion tools ship alongside it: <strong>ffplay</strong>, a bare-bones media player
+            for quickly checking a file plays correctly, and <strong>ffprobe</strong>, which reports
+            everything it can work out about a file — codecs, duration, frame rate, embedded
+            metadata — without changing it.
+          </p>
+          <p><a href="./#get-ffmpeg">Get FFmpeg →</a></p>
+        </div>
+      </section>
+
+      <section aria-labelledby="dev-heading" id="for-developers">
+        <div class="wrap">
+          <span class="tag">Building software</span>
+          <h2 id="dev-heading">If you're building an app that touches media</h2>
+          <p class="section-intro">
+            The command-line tool is a thin shell around seven libraries, and most software that
+            "just works" with video links against them directly rather than shelling out:
+          </p>
+          <table>
+            <caption>The FFmpeg libraries, and what each one is for</caption>
+            <thead>
+              <tr>
+                <th scope="col">Library</th>
+                <th scope="col">What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>libavcodec</code></td>
+                <td>Encoders and decoders for audio and video codecs</td>
+              </tr>
+              <tr>
+                <td><code>libavformat</code></td>
+                <td>Reading and writing container formats (muxing/demuxing)</td>
+              </tr>
+              <tr>
+                <td><code>libavfilter</code></td>
+                <td>Media filters — scaling, cropping, overlays, and more</td>
+              </tr>
+              <tr>
+                <td><code>libavdevice</code></td>
+                <td>Grabbing from and rendering to system audio/video devices</td>
+              </tr>
+              <tr>
+                <td><code>libavutil</code></td>
+                <td>Shared utilities: math, data structures, core helpers</td>
+              </tr>
+              <tr>
+                <td><code>libswscale</code></td>
+                <td>Fast image scaling and pixel-format/colour-space conversion</td>
+              </tr>
+              <tr>
+                <td><code>libswresample</code></td>
+                <td>Audio resampling, rematrixing and sample-format conversion</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            The project's own description of its priorities is worth keeping: where there's a clear
+            best technical option it picks one, and where there genuinely isn't, it supports both
+            and lets the caller choose. It's also unusually receptive to outside contributions —
+            patches, bug reports and code review are treated as the normal way the project moves
+            forward, not an exception.
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="redist-heading" id="for-redistributors">
+        <div class="wrap">
+          <span class="tag">Shipping a product</span>
+          <h2 id="redist-heading">If you're shipping something that includes it</h2>
+          <p class="section-intro">
+            FFmpeg is licensed under the LGPL 2.1 (or later), with some optional, higher-performance
+            parts under the stricter GPL 2 (or later) — and if you enable any of those, the GPL
+            applies to your whole build, not just that part. There's a real compliance checklist to
+            follow if you're distributing a binary, and a separate, unavoidable question about
+            software patents on the codecs themselves, since FFmpeg doesn't and can't tell you
+            whether a given format is safe to ship in your jurisdiction.
+          </p>
+          <p><a href="./legal.html">Read the full licence &amp; legal breakdown →</a></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p class="disclaimer">
+          This is an unofficial, student redesign concept for the real
+          <a href="https://ffmpeg.org">FFmpeg project</a> — not affiliated with or endorsed by it.
+          "FFmpeg" is a trademark of Fabrice Bellard.
+          <a href="./redesign.html">Why this redesign exists</a>.
+        </p>
+        <nav aria-label="Footer">
+          <ul>
+            <li><a href="https://ffmpeg.org">Original site</a></li>
+            <li><a href="./legal.html">Licence &amp; legal</a></li>
+            <li><a href="./redesign.html">About this redesign</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
