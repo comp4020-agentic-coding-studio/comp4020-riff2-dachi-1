@@ -1,15 +1,15 @@
 :root {
-  --color-bg: #fdfdfc;
-  --color-surface: #f2f3f5;
-  --color-surface-raised: #fff;
-  --color-text: #14171a;
-  --color-text-muted: #4b5259;
-  --color-border: #d7dbe0;
-  --color-accent: #1a4fd6;
-  --color-accent-dark: #123a9e;
-  --color-accent-contrast: #fff;
-  --color-code-bg: #14171a;
-  --color-code-text: #e7ecf3;
+  --color-bg: #0f1115;
+  --color-surface: #1a1d23;
+  --color-surface-raised: #20242b;
+  --color-text: #f5f6f7;
+  --color-text-muted: #a4acb8;
+  --color-border: #2e333c;
+  --color-accent: #2fbf5f;
+  --color-accent-dark: #279e50;
+  --color-accent-contrast: #0f1115;
+  --color-code-bg: #05070a;
+  --color-code-text: #d8f0de;
   --font-sans:
     system-ui, -apple-system, "Segoe UI", roboto, sans-serif;
   --font-mono:
@@ -181,6 +181,51 @@ a:focus-visible {
 .button.secondary:hover,
 .button.secondary:focus-visible {
   background: var(--color-surface);
+}
+
+.button-large {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 1.1rem 2.5rem;
+  font-size: 1.15rem;
+}
+
+.hero-divider {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 1.5rem 0 1.25rem;
+}
+
+.platform-heading {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  color: var(--color-text-muted);
+}
+
+.platform-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.platform-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.platform-button:hover,
+.platform-button:focus-visible {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
 }
 
 /* sections */
@@ -370,13 +415,13 @@ details > :last-child {
 }
 
 .compare .before {
-  background: #fdf2f2;
-  border-color: #e8b9b9;
+  background: #2a1a1a;
+  border-color: #6b3a3a;
 }
 
 .compare .after {
-  background: #f0f7f0;
-  border-color: #b9d8b9;
+  background: #16261a;
+  border-color: #2f6b40;
 }
 
 .compare h3 {
