@@ -187,7 +187,8 @@ a:focus-visible {
   display: block;
   width: 100%;
   text-align: center;
-  padding: 1.1rem 2.5rem;
+  height: 4.5rem;
+  line-height: 2.3rem;
   font-size: 1.15rem;
 }
 
@@ -213,7 +214,7 @@ a:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
-  aspect-ratio: 1;
+  height: 4.5rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   background: var(--color-surface);
@@ -226,6 +227,34 @@ a:focus-visible {
 .platform-button:focus-visible {
   border-color: var(--color-accent);
   color: var(--color-accent);
+}
+
+.platform-mac {
+  background: #c0392b;
+  border-color: #c0392b;
+  color: #fff;
+}
+
+.platform-linux {
+  background: #2266cc;
+  border-color: #2266cc;
+  color: #fff;
+}
+
+.platform-windows {
+  background: #2fbf5f;
+  border-color: #2fbf5f;
+  color: #0f1115;
+}
+
+.platform-mac:hover,
+.platform-mac:focus-visible,
+.platform-linux:hover,
+.platform-linux:focus-visible,
+.platform-windows:hover,
+.platform-windows:focus-visible {
+  color: inherit;
+  opacity: 0.85;
 }
 
 /* sections */
